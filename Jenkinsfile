@@ -8,12 +8,22 @@ pipeline {
     }
 
     stages {
-        stage('Check Environment') {
+        stage('Verify Git') {
             steps {
-                bat 'echo %PATH%'
-                bat 'echo %JAVA_HOME%'
-                bat 'echo %MAVEN_HOME%'
-                bat 'dir C:\\Windows\\System32'
+                bat 'where.exe git'
+                bat 'git --version'
+            }
+        }
+
+        stage('Verify Java') {
+            steps {
+                bat 'java -version'
+            }
+        }
+
+        stage('Verify Maven') {
+            steps {
+                bat 'mvn -version'
             }
         }
     }
