@@ -1,27 +1,15 @@
+
 pipeline {
-    agent any
-
-    stages {
-        stage('Maven Test') {
-            steps {
-                sh 'mvn clean test'
-            }
-        }
-
-        stage('Maven Build') {
-            steps {
-                sh 'mvn clean install'
-            }
-        }
+    agent {
+        label 'windows-agent'
     }
 
-    post {
-        success {
-            echo 'Pipeline completed successfully'
-        }
-
-        failure {
-            echo 'Pipeline got failed'
+    stages {
+        stage('Maven Build') {
+            steps {
+                checkout scm
+                bat '"C:\\Tools\\apache-maven-3.10.2\\apache-maven-3.10.2\\bin\\mvn.cmd" clean package'
+            }
         }
     }
 }
