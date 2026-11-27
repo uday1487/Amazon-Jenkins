@@ -1,27 +1,27 @@
 pipeline {
-    agent any
+    agent {
+        label 'windows-agent'
+    }
 
     stages {
-        stage('Maven Test') {
+
+        stage('Checkout') {
             steps {
-                sh 'mvn clean test'
+                checkout scm
+            }
+        }
+
+        stage('Verify Tools') {
+            steps {
+                bat 'java -version'
+                bat 'mvn -version'
             }
         }
 
         stage('Maven Build') {
             steps {
-                sh 'mvn clean install'
+                bat 'mvn clean package'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'Pipeline completed successfully'
-        }
-
-        failure {
-            echo 'Pipeline got failed'
         }
     }
 }
