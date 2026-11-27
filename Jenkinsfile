@@ -8,22 +8,29 @@ pipeline {
     }
 
     stages {
+        stage('Check Environment') {
+            steps {
+                bat 'echo %PATH%'
+                bat 'echo %JAVA_HOME%'
+                bat 'echo %MAVEN_HOME%'
+            }
+        }
+
         stage('Verify Git') {
             steps {
-                bat 'where.exe git'
-                bat 'git --version'
+                bat '"C:\\Program Files\\Git\\cmd\\git.exe" --version'
             }
         }
 
         stage('Verify Java') {
             steps {
-                bat 'java -version'
+                bat '"C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin\\java.exe" -version'
             }
         }
 
         stage('Verify Maven') {
             steps {
-                bat 'mvn -version'
+                bat '"C:\\Tools\\apache-maven-3.10.2\\apache-maven-3.10.2\\bin\\mvn.cmd" -version'
             }
         }
     }
