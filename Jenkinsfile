@@ -3,24 +3,27 @@ pipeline {
         label 'windows-agent'
     }
 
-    stages {
+    options {
+        skipDefaultCheckout(true)
+    }
 
-        stage('Checkout') {
+    stages {
+        stage('Git Verification') {
             steps {
-                checkout scm
+                bat 'where.exe git'
+                bat 'git --version'
             }
         }
 
-        stage('Verify Tools') {
+        stage('Java Verification') {
             steps {
                 bat 'java -version'
-                bat 'mvn -version'
             }
         }
 
-        stage('Maven Build') {
+        stage('Maven Verification') {
             steps {
-                bat 'mvn clean package'
+                bat 'mvn -version'
             }
         }
     }
