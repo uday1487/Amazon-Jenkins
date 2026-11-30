@@ -2,7 +2,7 @@ pipeline {
 
     agent {
 
-        label 'windows-agent1'
+        label 'windows-agent'
 
     }
  
