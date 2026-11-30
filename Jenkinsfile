@@ -1,38 +1,37 @@
 pipeline {
+
     agent {
-        label 'windows-agent'
+
+        label 'windows-agent1'
+
     }
-
-    environment {
-        PATH = 'C:\\Windows\\System32;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot\\bin;C:\\Tools\\apache-maven-3.10.2\\apache-maven-3.10.2\\bin'
-
-        JAVA_HOME = 'C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.13.10002-hotspot'
-
-        MAVEN_HOME = 'C:\\Tools\\apache-maven-3.10.2\\apache-maven-3.10.2'
-    }
-
+ 
     stages {
-        stage('Verify Tools') {
+
+        stage('Checkout') {
+
             steps {
-                bat 'git --version'
-                bat 'java -version'
-                bat 'mvn -version'
+
+                git branch: 'release2',
+
+                    credentialsId: 'github-app-credentials',
+
+                    url: 'https://github.com/mdkamran0401/Amazon-Jenkins.git'
+
             }
+
+        }
+ 
+        stage('Build') {
+
+            steps {
+
+                bat '"C:\\Tools\\apache-maven-3.10.2\\apache-maven-3.10.2\\bin\\mvn.cmd" clean install'
+
+            }
+
         }
 
-        stage('Maven Clean Install') {
-            steps {
-                bat 'mvn clean install'
-            }
-        }
     }
 
-    post {
-        success {
-            echo 'Maven build completed successfully!'
-        }
-        failure {
-            echo 'Maven build failed. Check the console output.'
-        }
-    }
 }
